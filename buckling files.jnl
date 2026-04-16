@@ -1,0 +1,399 @@
+# -*- coding: mbcs -*-
+from part import *
+from material import *
+from section import *
+from assembly import *
+from step import *
+from interaction import *
+from load import *
+from mesh import *
+from optimization import *
+from job import *
+from sketch import *
+from visualization import *
+from connectorBehavior import *
+mdb.models['Model-1'].ConstrainedSketch(name='__profile__', sheetSize=200.0)
+mdb.models['Model-1'].sketches['__profile__'].Line(point1=(0.0, 0.0), point2=(
+    0.0, 60.0))
+mdb.models['Model-1'].sketches['__profile__'].VerticalConstraint(addUndoState=
+    False, entity=mdb.models['Model-1'].sketches['__profile__'].geometry[2])
+mdb.models['Model-1'].sketches['__profile__'].ObliqueDimension(textPoint=(
+    25.3479900360107, 36.7017059326172), value=147.0, vertex1=
+    mdb.models['Model-1'].sketches['__profile__'].vertices[0], vertex2=
+    mdb.models['Model-1'].sketches['__profile__'].vertices[1])
+mdb.models['Model-1'].Part(dimensionality=THREE_D, name='Part-1', type=
+    DEFORMABLE_BODY)
+mdb.models['Model-1'].parts['Part-1'].BaseWire(sketch=
+    mdb.models['Model-1'].sketches['__profile__'])
+del mdb.models['Model-1'].sketches['__profile__']
+mdb.models['Model-1'].Material(name='Material-1')
+mdb.models['Model-1'].materials['Material-1'].Density(table=((78000.0, ), ))
+mdb.models['Model-1'].materials['Material-1'].Elastic(table=((28000000.0, 3.0), 
+    ))
+mdb.models['Model-1'].RectangularProfile(a=38.34, b=38.34, name='Profile-1')
+mdb.models['Model-1'].BeamSection(consistentMassMatrix=False, integration=
+    DURING_ANALYSIS, material='Material-1', name='Section-1', poissonRatio=0.0, 
+    profile='Profile-1', temperatureVar=LINEAR)
+mdb.models['Model-1'].parts['Part-1'].Set(edges=
+    mdb.models['Model-1'].parts['Part-1'].edges.getSequenceFromMask(('[#1 ]', 
+    ), ), name='Set-1')
+mdb.models['Model-1'].parts['Part-1'].SectionAssignment(offset=0.0, 
+    offsetField='', offsetType=MIDDLE_SURFACE, region=
+    mdb.models['Model-1'].parts['Part-1'].sets['Set-1'], sectionName=
+    'Section-1', thicknessAssignment=FROM_SECTION)
+mdb.models['Model-1'].parts['Part-1'].Set(edges=
+    mdb.models['Model-1'].parts['Part-1'].edges.getSequenceFromMask(('[#1 ]', 
+    ), ), name='Set-2')
+mdb.models['Model-1'].parts['Part-1'].assignBeamSectionOrientation(method=
+    N1_COSINES, n1=(0.0, 0.0, -1.0), region=
+    mdb.models['Model-1'].parts['Part-1'].sets['Set-2'])
+mdb.models['Model-1'].rootAssembly.DatumCsysByDefault(CARTESIAN)
+mdb.models['Model-1'].rootAssembly.Instance(dependent=ON, name='Part-1-1', 
+    part=mdb.models['Model-1'].parts['Part-1'])
+mdb.models['Model-1'].BuckleStep(name='Step-1', numEigen=4, previous='Initial', 
+    vectors=8)
+mdb.models['Model-1'].rootAssembly.Set(name='Set-1', vertices=
+    mdb.models['Model-1'].rootAssembly.instances['Part-1-1'].vertices.getSequenceFromMask(
+    ('[#1 ]', ), ))
+mdb.models['Model-1'].DisplacementBC(amplitude=UNSET, createStepName='Initial', 
+    distributionType=UNIFORM, fieldName='', localCsys=None, name='BC-1', 
+    region=mdb.models['Model-1'].rootAssembly.sets['Set-1'], u1=SET, u2=SET, 
+    u3=SET, ur1=SET, ur2=SET, ur3=SET)
+mdb.models['Model-1'].rootAssembly.Set(name='Set-2', vertices=
+    mdb.models['Model-1'].rootAssembly.instances['Part-1-1'].vertices.getSequenceFromMask(
+    ('[#2 ]', ), ))
+mdb.models['Model-1'].DisplacementBC(amplitude=UNSET, createStepName='Initial', 
+    distributionType=UNIFORM, fieldName='', localCsys=None, name='BC-2', 
+    region=mdb.models['Model-1'].rootAssembly.sets['Set-2'], u1=SET, u2=UNSET, 
+    u3=SET, ur1=SET, ur2=SET, ur3=SET)
+mdb.models['Model-1'].rootAssembly.Set(name='Set-3', vertices=
+    mdb.models['Model-1'].rootAssembly.instances['Part-1-1'].vertices.getSequenceFromMask(
+    ('[#2 ]', ), ))
+mdb.models['Model-1'].ConcentratedForce(cf2=247.0, createStepName='Step-1', 
+    distributionType=UNIFORM, field='', localCsys=None, name='Load-1', region=
+    mdb.models['Model-1'].rootAssembly.sets['Set-3'])
+mdb.models['Model-1'].parts['Part-1'].seedPart(deviationFactor=0.1, 
+    minSizeFactor=0.1, size=1.0)
+mdb.models['Model-1'].parts['Part-1'].seedPart(deviationFactor=0.1, 
+    minSizeFactor=0.1, size=5.0)
+mdb.models['Model-1'].parts['Part-1'].generateMesh()
+# Save by Pakistan on 2026_04_08-22.29.32; build 2020 2019_09_13-22.49.31 163176
+from part import *
+from material import *
+from section import *
+from assembly import *
+from step import *
+from interaction import *
+from load import *
+from mesh import *
+from optimization import *
+from job import *
+from sketch import *
+from visualization import *
+from connectorBehavior import *
+mdb.models['Model-1'].rootAssembly.regenerate()
+mdb.Job(atTime=None, contactPrint=OFF, description='', echoPrint=OFF, 
+    explicitPrecision=SINGLE, getMemoryFromAnalysis=True, historyPrint=OFF, 
+    memory=90, memoryUnits=PERCENTAGE, model='Model-1', modelPrint=OFF, 
+    multiprocessingMode=DEFAULT, name='both_ends_fixed', nodalOutputPrecision=
+    SINGLE, numCpus=1, numGPUs=0, queue=None, resultsFormat=ODB, scratch='', 
+    type=ANALYSIS, userSubroutine='', waitHours=0, waitMinutes=0)
+mdb.jobs['both_ends_fixed'].submit(consistencyChecking=OFF)
+mdb.jobs['both_ends_fixed']._Message(STARTED, {'phase': BATCHPRE_PHASE, 
+    'clientHost': 'Shamsdesktop', 'handle': 0, 'jobName': 'both_ends_fixed'})
+mdb.jobs['both_ends_fixed']._Message(ERROR, {'phase': BATCHPRE_PHASE, 
+    'message': 'AN INVALID POISSONS RATIO VALUE HAS BEEN SPECIFIED. THE POISSONS RATIO MUST BE LESS THAN THE VALUE OF .5', 
+    'jobName': 'both_ends_fixed'})
+mdb.jobs['both_ends_fixed']._Message(ERROR, {'phase': BATCHPRE_PHASE, 
+    'message': 'AN INVALID POISSONS RATIO VALUE OF 3.0000 HAS BEEN SPECIFIED. THE POISSONS RATIO MUST BE LESS THAN THE VALUE OF .5', 
+    'jobName': 'both_ends_fixed'})
+mdb.jobs['both_ends_fixed']._Message(ODB_FILE, {'phase': BATCHPRE_PHASE, 
+    'file': 'C:\\tamporary\\both_ends_fixed.odb', 
+    'jobName': 'both_ends_fixed'})
+mdb.jobs['both_ends_fixed']._Message(ABORTED, {'phase': BATCHPRE_PHASE, 
+    'message': 'Analysis phase failed due to errors', 
+    'jobName': 'both_ends_fixed'})
+mdb.jobs['both_ends_fixed']._Message(ERROR, {
+    'message': 'Analysis Input File Processor exited with an error.', 
+    'jobName': 'both_ends_fixed'})
+mdb.jobs['both_ends_fixed']._Message(JOB_ABORTED, {
+    'message': 'Analysis Input File Processor exited with an error.', 
+    'jobName': 'both_ends_fixed'})
+mdb.models['Model-1'].parts['Part-1'].deleteMesh()
+mdb.models['Model-1'].parts['Part-1'].seedPart(deviationFactor=0.1, 
+    minSizeFactor=0.1, size=0.015)
+mdb.models['Model-1'].parts['Part-1'].generateMesh()
+mdb.models['Model-1'].parts['Part-1'].generateMesh()
+mdb.models['Model-1'].rootAssembly.regenerate()
+mdb.jobs['both_ends_fixed'].submit(consistencyChecking=OFF)
+mdb.jobs['both_ends_fixed']._Message(STARTED, {'phase': BATCHPRE_PHASE, 
+    'clientHost': 'Shamsdesktop', 'handle': 0, 'jobName': 'both_ends_fixed'})
+mdb.jobs['both_ends_fixed']._Message(ERROR, {'phase': BATCHPRE_PHASE, 
+    'message': 'AN INVALID POISSONS RATIO VALUE HAS BEEN SPECIFIED. THE POISSONS RATIO MUST BE LESS THAN THE VALUE OF .5', 
+    'jobName': 'both_ends_fixed'})
+mdb.jobs['both_ends_fixed']._Message(ERROR, {'phase': BATCHPRE_PHASE, 
+    'message': 'AN INVALID POISSONS RATIO VALUE OF 3.0000 HAS BEEN SPECIFIED. THE POISSONS RATIO MUST BE LESS THAN THE VALUE OF .5', 
+    'jobName': 'both_ends_fixed'})
+mdb.jobs['both_ends_fixed']._Message(ODB_FILE, {'phase': BATCHPRE_PHASE, 
+    'file': 'C:\\tamporary\\both_ends_fixed.odb', 
+    'jobName': 'both_ends_fixed'})
+mdb.jobs['both_ends_fixed']._Message(ABORTED, {'phase': BATCHPRE_PHASE, 
+    'message': 'Analysis phase failed due to errors', 
+    'jobName': 'both_ends_fixed'})
+mdb.jobs['both_ends_fixed']._Message(ERROR, {
+    'message': 'Analysis Input File Processor exited with an error.', 
+    'jobName': 'both_ends_fixed'})
+mdb.jobs['both_ends_fixed']._Message(JOB_ABORTED, {
+    'message': 'Analysis Input File Processor exited with an error.', 
+    'jobName': 'both_ends_fixed'})
+mdb.models['Model-1'].materials['Material-1'].elastic.setValues(table=((
+    200000000000.0, 0.3), ))
+mdb.models['Model-1'].loads['Load-1'].setValues(cf2=-247.0, distributionType=
+    UNIFORM, field='')
+mdb.jobs['both_ends_fixed'].submit(consistencyChecking=OFF)
+mdb.jobs['both_ends_fixed']._Message(STARTED, {'phase': BATCHPRE_PHASE, 
+    'clientHost': 'Shamsdesktop', 'handle': 0, 'jobName': 'both_ends_fixed'})
+mdb.jobs['both_ends_fixed']._Message(ODB_FILE, {'phase': BATCHPRE_PHASE, 
+    'file': 'C:\\tamporary\\both_ends_fixed.odb', 
+    'jobName': 'both_ends_fixed'})
+mdb.jobs['both_ends_fixed']._Message(COMPLETED, {'phase': BATCHPRE_PHASE, 
+    'message': 'Analysis phase complete', 'jobName': 'both_ends_fixed'})
+mdb.jobs['both_ends_fixed']._Message(STARTED, {'phase': STANDARD_PHASE, 
+    'clientHost': 'Shamsdesktop', 'handle': 4088, 
+    'jobName': 'both_ends_fixed'})
+mdb.jobs['both_ends_fixed']._Message(STEP, {'phase': STANDARD_PHASE, 
+    'stepId': 1, 'jobName': 'both_ends_fixed'})
+mdb.jobs['both_ends_fixed']._Message(ODB_FRAME, {'phase': STANDARD_PHASE, 
+    'step': 0, 'frame': 0, 'jobName': 'both_ends_fixed'})
+mdb.jobs['both_ends_fixed']._Message(MEMORY_ESTIMATE, {'phase': STANDARD_PHASE, 
+    'jobName': 'both_ends_fixed', 'memory': 117.0})
+mdb.jobs['both_ends_fixed']._Message(PHYSICAL_MEMORY, {'phase': STANDARD_PHASE, 
+    'physical_memory': 7897.0, 'jobName': 'both_ends_fixed'})
+mdb.jobs['both_ends_fixed']._Message(MINIMUM_MEMORY, {'minimum_memory': 35.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'both_ends_fixed'})
+mdb.jobs['both_ends_fixed']._Message(MEMORY_ESTIMATE, {'phase': STANDARD_PHASE, 
+    'jobName': 'both_ends_fixed', 'memory': 135.0})
+mdb.jobs['both_ends_fixed']._Message(PHYSICAL_MEMORY, {'phase': STANDARD_PHASE, 
+    'physical_memory': 7897.0, 'jobName': 'both_ends_fixed'})
+mdb.jobs['both_ends_fixed']._Message(MINIMUM_MEMORY, {'minimum_memory': 38.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'both_ends_fixed'})
+mdb.jobs['both_ends_fixed']._Message(ODB_FRAME, {'phase': STANDARD_PHASE, 
+    'step': 0, 'frame': 1, 'jobName': 'both_ends_fixed'})
+mdb.jobs['both_ends_fixed']._Message(ODB_FRAME, {'phase': STANDARD_PHASE, 
+    'step': 0, 'frame': 2, 'jobName': 'both_ends_fixed'})
+mdb.jobs['both_ends_fixed']._Message(ODB_FRAME, {'phase': STANDARD_PHASE, 
+    'step': 0, 'frame': 3, 'jobName': 'both_ends_fixed'})
+mdb.jobs['both_ends_fixed']._Message(ODB_FRAME, {'phase': STANDARD_PHASE, 
+    'step': 0, 'frame': 4, 'jobName': 'both_ends_fixed'})
+mdb.jobs['both_ends_fixed']._Message(STATUS, {'totalTime': 0.0, 'attempts': 1, 
+    'timeIncrement': 1e-36, 'increment': 1, 'stepTime': 1e-36, 'step': 1, 
+    'jobName': 'both_ends_fixed', 'severe': 0, 'iterations': 0, 
+    'phase': STANDARD_PHASE, 'equilibrium': 0})
+mdb.jobs['both_ends_fixed']._Message(END_STEP, {'phase': STANDARD_PHASE, 
+    'stepId': 1, 'jobName': 'both_ends_fixed'})
+mdb.jobs['both_ends_fixed']._Message(COMPLETED, {'phase': STANDARD_PHASE, 
+    'message': 'Analysis phase complete', 'jobName': 'both_ends_fixed'})
+mdb.jobs['both_ends_fixed']._Message(JOB_COMPLETED, {
+    'time': 'Wed Apr  8 22:43:04 2026', 'jobName': 'both_ends_fixed'})
+mdb.models['Model-1'].parts['Part-1'].deleteMesh()
+mdb.models['Model-1'].parts['Part-1'].seedPart(deviationFactor=0.1, 
+    minSizeFactor=0.1, size=1.0)
+mdb.models['Model-1'].parts['Part-1'].generateMesh()
+mdb.models['Model-1'].rootAssembly.regenerate()
+mdb.jobs['both_ends_fixed'].submit(consistencyChecking=OFF)
+mdb.jobs['both_ends_fixed']._Message(STARTED, {'phase': BATCHPRE_PHASE, 
+    'clientHost': 'Shamsdesktop', 'handle': 0, 'jobName': 'both_ends_fixed'})
+mdb.jobs['both_ends_fixed']._Message(ODB_FILE, {'phase': BATCHPRE_PHASE, 
+    'file': 'C:\\tamporary\\both_ends_fixed.odb', 
+    'jobName': 'both_ends_fixed'})
+mdb.jobs['both_ends_fixed']._Message(COMPLETED, {'phase': BATCHPRE_PHASE, 
+    'message': 'Analysis phase complete', 'jobName': 'both_ends_fixed'})
+mdb.jobs['both_ends_fixed']._Message(STARTED, {'phase': STANDARD_PHASE, 
+    'clientHost': 'Shamsdesktop', 'handle': 10332, 
+    'jobName': 'both_ends_fixed'})
+mdb.jobs['both_ends_fixed']._Message(STEP, {'phase': STANDARD_PHASE, 
+    'stepId': 1, 'jobName': 'both_ends_fixed'})
+mdb.jobs['both_ends_fixed']._Message(ODB_FRAME, {'phase': STANDARD_PHASE, 
+    'step': 0, 'frame': 0, 'jobName': 'both_ends_fixed'})
+mdb.jobs['both_ends_fixed']._Message(MEMORY_ESTIMATE, {'phase': STANDARD_PHASE, 
+    'jobName': 'both_ends_fixed', 'memory': 24.0})
+mdb.jobs['both_ends_fixed']._Message(PHYSICAL_MEMORY, {'phase': STANDARD_PHASE, 
+    'physical_memory': 7897.0, 'jobName': 'both_ends_fixed'})
+mdb.jobs['both_ends_fixed']._Message(MINIMUM_MEMORY, {'minimum_memory': 15.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'both_ends_fixed'})
+mdb.jobs['both_ends_fixed']._Message(MEMORY_ESTIMATE, {'phase': STANDARD_PHASE, 
+    'jobName': 'both_ends_fixed', 'memory': 26.0})
+mdb.jobs['both_ends_fixed']._Message(PHYSICAL_MEMORY, {'phase': STANDARD_PHASE, 
+    'physical_memory': 7897.0, 'jobName': 'both_ends_fixed'})
+mdb.jobs['both_ends_fixed']._Message(MINIMUM_MEMORY, {'minimum_memory': 17.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'both_ends_fixed'})
+mdb.jobs['both_ends_fixed']._Message(ODB_FRAME, {'phase': STANDARD_PHASE, 
+    'step': 0, 'frame': 1, 'jobName': 'both_ends_fixed'})
+mdb.jobs['both_ends_fixed']._Message(ODB_FRAME, {'phase': STANDARD_PHASE, 
+    'step': 0, 'frame': 2, 'jobName': 'both_ends_fixed'})
+mdb.jobs['both_ends_fixed']._Message(ODB_FRAME, {'phase': STANDARD_PHASE, 
+    'step': 0, 'frame': 3, 'jobName': 'both_ends_fixed'})
+mdb.jobs['both_ends_fixed']._Message(ODB_FRAME, {'phase': STANDARD_PHASE, 
+    'step': 0, 'frame': 4, 'jobName': 'both_ends_fixed'})
+mdb.jobs['both_ends_fixed']._Message(STATUS, {'totalTime': 0.0, 'attempts': 1, 
+    'timeIncrement': 1e-36, 'increment': 1, 'stepTime': 1e-36, 'step': 1, 
+    'jobName': 'both_ends_fixed', 'severe': 0, 'iterations': 0, 
+    'phase': STANDARD_PHASE, 'equilibrium': 0})
+mdb.jobs['both_ends_fixed']._Message(END_STEP, {'phase': STANDARD_PHASE, 
+    'stepId': 1, 'jobName': 'both_ends_fixed'})
+mdb.jobs['both_ends_fixed']._Message(COMPLETED, {'phase': STANDARD_PHASE, 
+    'message': 'Analysis phase complete', 'jobName': 'both_ends_fixed'})
+mdb.jobs['both_ends_fixed']._Message(JOB_COMPLETED, {
+    'time': 'Wed Apr  8 22:48:14 2026', 'jobName': 'both_ends_fixed'})
+mdb.models['Model-1'].boundaryConditions['BC-2'].setValues(ur3=UNSET)
+mdb.Job(atTime=None, contactPrint=OFF, description='', echoPrint=OFF, 
+    explicitPrecision=SINGLE, getMemoryFromAnalysis=True, historyPrint=OFF, 
+    memory=90, memoryUnits=PERCENTAGE, model='Model-1', modelPrint=OFF, 
+    multiprocessingMode=DEFAULT, name='hinged', nodalOutputPrecision=SINGLE, 
+    numCpus=1, numGPUs=0, queue=None, resultsFormat=ODB, scratch='', type=
+    ANALYSIS, userSubroutine='', waitHours=0, waitMinutes=0)
+mdb.jobs['hinged'].submit(consistencyChecking=OFF)
+mdb.jobs['hinged']._Message(STARTED, {'phase': BATCHPRE_PHASE, 
+    'clientHost': 'Shamsdesktop', 'handle': 0, 'jobName': 'hinged'})
+mdb.jobs['hinged']._Message(ODB_FILE, {'phase': BATCHPRE_PHASE, 
+    'file': 'C:\\tamporary\\hinged.odb', 'jobName': 'hinged'})
+mdb.jobs['hinged']._Message(COMPLETED, {'phase': BATCHPRE_PHASE, 
+    'message': 'Analysis phase complete', 'jobName': 'hinged'})
+mdb.jobs['hinged']._Message(STARTED, {'phase': STANDARD_PHASE, 
+    'clientHost': 'Shamsdesktop', 'handle': 11076, 'jobName': 'hinged'})
+mdb.jobs['hinged']._Message(STEP, {'phase': STANDARD_PHASE, 'stepId': 1, 
+    'jobName': 'hinged'})
+mdb.jobs['hinged']._Message(ODB_FRAME, {'phase': STANDARD_PHASE, 'step': 0, 
+    'frame': 0, 'jobName': 'hinged'})
+mdb.jobs['hinged']._Message(MEMORY_ESTIMATE, {'phase': STANDARD_PHASE, 
+    'jobName': 'hinged', 'memory': 24.0})
+mdb.jobs['hinged']._Message(PHYSICAL_MEMORY, {'phase': STANDARD_PHASE, 
+    'physical_memory': 7897.0, 'jobName': 'hinged'})
+mdb.jobs['hinged']._Message(MINIMUM_MEMORY, {'minimum_memory': 15.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'hinged'})
+mdb.jobs['hinged']._Message(MEMORY_ESTIMATE, {'phase': STANDARD_PHASE, 
+    'jobName': 'hinged', 'memory': 26.0})
+mdb.jobs['hinged']._Message(PHYSICAL_MEMORY, {'phase': STANDARD_PHASE, 
+    'physical_memory': 7897.0, 'jobName': 'hinged'})
+mdb.jobs['hinged']._Message(MINIMUM_MEMORY, {'minimum_memory': 17.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'hinged'})
+mdb.jobs['hinged']._Message(ODB_FRAME, {'phase': STANDARD_PHASE, 'step': 0, 
+    'frame': 1, 'jobName': 'hinged'})
+mdb.jobs['hinged']._Message(ODB_FRAME, {'phase': STANDARD_PHASE, 'step': 0, 
+    'frame': 2, 'jobName': 'hinged'})
+mdb.jobs['hinged']._Message(ODB_FRAME, {'phase': STANDARD_PHASE, 'step': 0, 
+    'frame': 3, 'jobName': 'hinged'})
+mdb.jobs['hinged']._Message(ODB_FRAME, {'phase': STANDARD_PHASE, 'step': 0, 
+    'frame': 4, 'jobName': 'hinged'})
+mdb.jobs['hinged']._Message(STATUS, {'totalTime': 0.0, 'attempts': 1, 
+    'timeIncrement': 1e-36, 'increment': 1, 'stepTime': 1e-36, 'step': 1, 
+    'jobName': 'hinged', 'severe': 0, 'iterations': 0, 'phase': STANDARD_PHASE, 
+    'equilibrium': 0})
+mdb.jobs['hinged']._Message(END_STEP, {'phase': STANDARD_PHASE, 'stepId': 1, 
+    'jobName': 'hinged'})
+mdb.jobs['hinged']._Message(COMPLETED, {'phase': STANDARD_PHASE, 
+    'message': 'Analysis phase complete', 'jobName': 'hinged'})
+mdb.jobs['hinged']._Message(JOB_COMPLETED, {'time': 'Wed Apr  8 23:01:42 2026', 
+    'jobName': 'hinged'})
+mdb.models['Model-1'].boundaryConditions['BC-1'].setValues(ur3=UNSET)
+mdb.Job(atTime=None, contactPrint=OFF, description='', echoPrint=OFF, 
+    explicitPrecision=SINGLE, getMemoryFromAnalysis=True, historyPrint=OFF, 
+    memory=90, memoryUnits=PERCENTAGE, model='Model-1', modelPrint=OFF, 
+    multiprocessingMode=DEFAULT, name='hinged-hinged', nodalOutputPrecision=
+    SINGLE, numCpus=1, numGPUs=0, queue=None, resultsFormat=ODB, scratch='', 
+    type=ANALYSIS, userSubroutine='', waitHours=0, waitMinutes=0)
+mdb.jobs['hinged-hinged'].submit(consistencyChecking=OFF)
+mdb.jobs['hinged-hinged']._Message(STARTED, {'phase': BATCHPRE_PHASE, 
+    'clientHost': 'Shamsdesktop', 'handle': 0, 'jobName': 'hinged-hinged'})
+mdb.jobs['hinged-hinged']._Message(ODB_FILE, {'phase': BATCHPRE_PHASE, 
+    'file': 'C:\\tamporary\\hinged-hinged.odb', 'jobName': 'hinged-hinged'})
+mdb.jobs['hinged-hinged']._Message(COMPLETED, {'phase': BATCHPRE_PHASE, 
+    'message': 'Analysis phase complete', 'jobName': 'hinged-hinged'})
+mdb.jobs['hinged-hinged']._Message(STARTED, {'phase': STANDARD_PHASE, 
+    'clientHost': 'Shamsdesktop', 'handle': 10428, 'jobName': 'hinged-hinged'})
+mdb.jobs['hinged-hinged']._Message(STEP, {'phase': STANDARD_PHASE, 'stepId': 1, 
+    'jobName': 'hinged-hinged'})
+mdb.jobs['hinged-hinged']._Message(ODB_FRAME, {'phase': STANDARD_PHASE, 
+    'step': 0, 'frame': 0, 'jobName': 'hinged-hinged'})
+mdb.jobs['hinged-hinged']._Message(MEMORY_ESTIMATE, {'phase': STANDARD_PHASE, 
+    'jobName': 'hinged-hinged', 'memory': 24.0})
+mdb.jobs['hinged-hinged']._Message(PHYSICAL_MEMORY, {'phase': STANDARD_PHASE, 
+    'physical_memory': 7897.0, 'jobName': 'hinged-hinged'})
+mdb.jobs['hinged-hinged']._Message(MINIMUM_MEMORY, {'minimum_memory': 15.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'hinged-hinged'})
+mdb.jobs['hinged-hinged']._Message(MEMORY_ESTIMATE, {'phase': STANDARD_PHASE, 
+    'jobName': 'hinged-hinged', 'memory': 26.0})
+mdb.jobs['hinged-hinged']._Message(PHYSICAL_MEMORY, {'phase': STANDARD_PHASE, 
+    'physical_memory': 7897.0, 'jobName': 'hinged-hinged'})
+mdb.jobs['hinged-hinged']._Message(MINIMUM_MEMORY, {'minimum_memory': 17.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'hinged-hinged'})
+mdb.jobs['hinged-hinged']._Message(ODB_FRAME, {'phase': STANDARD_PHASE, 
+    'step': 0, 'frame': 1, 'jobName': 'hinged-hinged'})
+mdb.jobs['hinged-hinged']._Message(ODB_FRAME, {'phase': STANDARD_PHASE, 
+    'step': 0, 'frame': 2, 'jobName': 'hinged-hinged'})
+mdb.jobs['hinged-hinged']._Message(ODB_FRAME, {'phase': STANDARD_PHASE, 
+    'step': 0, 'frame': 3, 'jobName': 'hinged-hinged'})
+mdb.jobs['hinged-hinged']._Message(ODB_FRAME, {'phase': STANDARD_PHASE, 
+    'step': 0, 'frame': 4, 'jobName': 'hinged-hinged'})
+mdb.jobs['hinged-hinged']._Message(STATUS, {'totalTime': 0.0, 'attempts': 1, 
+    'timeIncrement': 1e-36, 'increment': 1, 'stepTime': 1e-36, 'step': 1, 
+    'jobName': 'hinged-hinged', 'severe': 0, 'iterations': 0, 
+    'phase': STANDARD_PHASE, 'equilibrium': 0})
+mdb.jobs['hinged-hinged']._Message(END_STEP, {'phase': STANDARD_PHASE, 
+    'stepId': 1, 'jobName': 'hinged-hinged'})
+mdb.jobs['hinged-hinged']._Message(COMPLETED, {'phase': STANDARD_PHASE, 
+    'message': 'Analysis phase complete', 'jobName': 'hinged-hinged'})
+mdb.jobs['hinged-hinged']._Message(JOB_COMPLETED, {
+    'time': 'Wed Apr  8 23:10:17 2026', 'jobName': 'hinged-hinged'})
+mdb.models['Model-1'].boundaryConditions['BC-1'].setValues(ur3=SET)
+del mdb.models['Model-1'].boundaryConditions['BC-2']
+mdb.Job(atTime=None, contactPrint=OFF, description='', echoPrint=OFF, 
+    explicitPrecision=SINGLE, getMemoryFromAnalysis=True, historyPrint=OFF, 
+    memory=90, memoryUnits=PERCENTAGE, model='Model-1', modelPrint=OFF, 
+    multiprocessingMode=DEFAULT, name='fixed', nodalOutputPrecision=SINGLE, 
+    numCpus=1, numGPUs=0, queue=None, resultsFormat=ODB, scratch='', type=
+    ANALYSIS, userSubroutine='', waitHours=0, waitMinutes=0)
+mdb.jobs['fixed'].submit(consistencyChecking=OFF)
+mdb.jobs['fixed']._Message(STARTED, {'phase': BATCHPRE_PHASE, 
+    'clientHost': 'Shamsdesktop', 'handle': 0, 'jobName': 'fixed'})
+mdb.jobs['fixed']._Message(ODB_FILE, {'phase': BATCHPRE_PHASE, 
+    'file': 'C:\\tamporary\\fixed.odb', 'jobName': 'fixed'})
+mdb.jobs['fixed']._Message(COMPLETED, {'phase': BATCHPRE_PHASE, 
+    'message': 'Analysis phase complete', 'jobName': 'fixed'})
+mdb.jobs['fixed']._Message(STARTED, {'phase': STANDARD_PHASE, 
+    'clientHost': 'Shamsdesktop', 'handle': 6248, 'jobName': 'fixed'})
+mdb.jobs['fixed']._Message(STEP, {'phase': STANDARD_PHASE, 'stepId': 1, 
+    'jobName': 'fixed'})
+mdb.jobs['fixed']._Message(ODB_FRAME, {'phase': STANDARD_PHASE, 'step': 0, 
+    'frame': 0, 'jobName': 'fixed'})
+mdb.jobs['fixed']._Message(MEMORY_ESTIMATE, {'phase': STANDARD_PHASE, 
+    'jobName': 'fixed', 'memory': 24.0})
+mdb.jobs['fixed']._Message(PHYSICAL_MEMORY, {'phase': STANDARD_PHASE, 
+    'physical_memory': 7897.0, 'jobName': 'fixed'})
+mdb.jobs['fixed']._Message(MINIMUM_MEMORY, {'minimum_memory': 15.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'fixed'})
+mdb.jobs['fixed']._Message(MEMORY_ESTIMATE, {'phase': STANDARD_PHASE, 
+    'jobName': 'fixed', 'memory': 26.0})
+mdb.jobs['fixed']._Message(PHYSICAL_MEMORY, {'phase': STANDARD_PHASE, 
+    'physical_memory': 7897.0, 'jobName': 'fixed'})
+mdb.jobs['fixed']._Message(MINIMUM_MEMORY, {'minimum_memory': 17.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'fixed'})
+mdb.jobs['fixed']._Message(ODB_FRAME, {'phase': STANDARD_PHASE, 'step': 0, 
+    'frame': 1, 'jobName': 'fixed'})
+mdb.jobs['fixed']._Message(ODB_FRAME, {'phase': STANDARD_PHASE, 'step': 0, 
+    'frame': 2, 'jobName': 'fixed'})
+mdb.jobs['fixed']._Message(ODB_FRAME, {'phase': STANDARD_PHASE, 'step': 0, 
+    'frame': 3, 'jobName': 'fixed'})
+mdb.jobs['fixed']._Message(ODB_FRAME, {'phase': STANDARD_PHASE, 'step': 0, 
+    'frame': 4, 'jobName': 'fixed'})
+mdb.jobs['fixed']._Message(STATUS, {'totalTime': 0.0, 'attempts': 1, 
+    'timeIncrement': 1e-36, 'increment': 1, 'stepTime': 1e-36, 'step': 1, 
+    'jobName': 'fixed', 'severe': 0, 'iterations': 0, 'phase': STANDARD_PHASE, 
+    'equilibrium': 0})
+mdb.jobs['fixed']._Message(END_STEP, {'phase': STANDARD_PHASE, 'stepId': 1, 
+    'jobName': 'fixed'})
+mdb.jobs['fixed']._Message(COMPLETED, {'phase': STANDARD_PHASE, 
+    'message': 'Analysis phase complete', 'jobName': 'fixed'})
+mdb.jobs['fixed']._Message(JOB_COMPLETED, {'time': 'Wed Apr  8 23:14:36 2026', 
+    'jobName': 'fixed'})
+# Save by Pakistan on 2026_04_08-23.15.57; build 2020 2019_09_13-22.49.31 163176
